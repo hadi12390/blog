@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+  .login-root {
+    max-width: 440px;
+    margin: 5rem auto;
+    padding: 0 1.5rem;
+  }
+
+  .login-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .login-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #1e1800;
+    border: 1px solid #3d3018;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    margin: 0 auto 1.2rem;
+  }
+
+  .login-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #f1efe8;
+    margin-bottom: 0.5rem;
+  }
+
+  .login-sub {
+    font-size: 14px;
+    font-weight: 300;
+    color: #444441;
+  }
+
+  /* ── Card ── */
+  .login-card {
+    background: #141413;
+    border: 1px solid #1e1e1c;
+    border-radius: 16px;
+    padding: 2.5rem;
+  }
+
+  .form-group {
+    margin-bottom: 1.4rem;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #5f5e5a;
+    margin-bottom: 0.5rem;
+  }
+
+  .form-group input {
+    width: 100%;
+    background: #0e0e0d;
+    border: 1px solid #2c2c2a;
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    font-weight: 300;
+    color: #f1efe8;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .form-group input::placeholder { color: #2c2c2a; }
+
+  .form-group input:focus {
+    border-color: #c9a84c;
+    box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.08);
+  }
+
+  /* ── Error messages ── */
+  .errorlist {
+    list-style: none;
+    margin-top: 6px;
+  }
+
+  .errorlist li {
+    font-size: 12px;
+    color: #e05c5c;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .errorlist li::before { content: '✕'; font-size: 10px; }
+
+  /* non-field errors */
+  .non-field-errors {
+    background: #1a0e0e;
+    border: 1px solid #2e1a1a;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.4rem;
+    font-size: 13px;
+    color: #e05c5c;
+    list-style: none;
+  }
+
+  .form-divider {
+    border: none;
+    border-top: 1px solid #1e1e1c;
+    margin: 1.8rem 0;
+  }
+
+  .btn-login {
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: #0e0e0d;
+    background: #c9a84c;
+    border: none;
+    border-radius: 10px;
+    padding: 0.85rem;
+    width: 100%;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-login:hover {
+    background: #dbbe6a;
+    transform: translateY(-1px);
+  }
+
+  .btn-login:active { transform: translateY(0); }
+
+  .login-footer {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 13px;
+    color: #444441;
+  }
+
+  .login-footer a {
+    color: #c9a84c;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.15s;
+  }
+
+  .login-footer a:hover { color: #dbbe6a; }
+</style>
+
+<div class="login-root">
+
+  <div class="login-header">
+    <div class="login-logo">✦</div>
+    <h2 class="login-heading">Welcome Back</h2>
+    <p class="login-sub">Sign in to continue to The Journal</p>
+  </div>
+
+  <div class="login-card">
+    <form method="post">
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <ul class="non-field-errors">
+          {% for error in form.non_field_errors %}
+            <li>✕ {{ error }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+
+      <div class="form-group">
+        <label for="id_username">Username</label>
+        {{ form.username }}
+        {{ form.username.errors }}
+      </div>
+
+      <div class="form-group">
+        <label for="id_password">Password</label>
+        {{ form.password }}
+        {{ form.password.errors }}
+      </div>
+
+      <hr class="form-divider">
+
+      <button type="submit" class="btn-login">Sign In ✦</button>
+    </form>
+  </div>
+
+  <p class="login-footer">
+    Don't have an account? <a href="{% url 'signup' %}">Create one</a>
+  </p>
+
+</div>
+
+{% endblock content %}

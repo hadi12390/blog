@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+  .detail-root {
+    max-width: 720px;
+    margin: 4rem auto;
+    padding: 0 1.5rem;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #444441;
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .breadcrumb a {
+    color: #444441;
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  .breadcrumb a:hover { color: #c9a84c; }
+  .breadcrumb span { color: #2c2c2a; }
+
+  .article-header {
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #1e1e1c;
+  }
+
+  .article-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #c9a84c;
+    background: #1e1800;
+    border: 1px solid #3d3018;
+    border-radius: 4px;
+    padding: 3px 10px;
+    margin-bottom: 1.2rem;
+  }
+
+  .article-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 46px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: #f1efe8;
+    margin-bottom: 1.5rem;
+  }
+
+  .author-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .author-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #2c2208;
+    border: 1px solid #3d3018;
+    color: #c9a84c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  .author-info { display: flex; flex-direction: column; gap: 2px; }
+
+  .author-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: #f1efe8;
+  }
+
+  .author-meta {
+    font-size: 12px;
+    color: #444441;
+  }
+
+  .ornament {
+    text-align: center;
+    color: #2c2c2a;
+    font-size: 16px;
+    letter-spacing: 0.5em;
+    margin: 2.5rem 0;
+  }
+
+  .article-body {
+    font-size: 17px;
+    font-weight: 300;
+    color: #b4b2a9;
+    line-height: 1.85;
+  }
+
+  .article-body p + p { margin-top: 1.4rem; }
+
+  .article-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid #1e1e1c;
+  }
+
+  .back-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #5f5e5a;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .back-link:hover { color: #c9a84c; }
+
+  .btn-group {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .btn-delete {
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: #e05c5c;
+    background: none;
+    border: 1px solid #2e1a1a;
+    border-radius: 8px;
+    padding: 0.6rem 1.3rem;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+
+  .btn-delete:hover {
+    background: #1a0e0e;
+    border-color: #5f3030;
+    transform: translateY(-1px);
+  }
+
+  .btn-edit {
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: #0e0e0d;
+    background: #c9a84c;
+    border-radius: 8px;
+    padding: 0.6rem 1.3rem;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-edit:hover {
+    background: #dbbe6a;
+    transform: translateY(-1px);
+  }
+</style>
+
+<div class="detail-root">
+
+  <div class="breadcrumb">
+    <a href="{% url 'home' %}">Home</a>
+    <span>/</span>
+    <span>{{ post.title|truncatechars:40 }}</span>
+  </div>
+
+  <div class="article-header">
+    <span class="article-tag">Article</span>
+    <h2 class="article-title">{{ post.title }}</h2>
+
+    <div class="author-row">
+      <div class="author-avatar">{{ post.author|slice:":2" }}</div>
+      <div class="author-info">
+        <span class="author-name">{{ post.author }}</span>
+        <span class="author-meta">Author · {% now "N j, Y" %}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ornament">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+  <div class="article-body">
+    <p>{{ post.body }}</p>
+  </div>
+
+  <div class="article-bottom">
+    <a class="back-link" href="{% url 'home' %}">← Back to all posts</a>
+    <div class="btn-group">
+      <a class="btn-delete" href="{% url 'post_delete' post.pk %}">✕ Delete</a>
+      <a class="btn-edit" href="{% url 'post_update' post.pk %}">✎ Edit Post</a>
+    </div>
+  </div>
+
+</div>
+
+{% endblock content %}

@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+  .delete-root {
+    max-width: 520px;
+    margin: 6rem auto;
+    padding: 0 1.5rem;
+    text-align: center;
+  }
+
+  .delete-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: #1a0e0e;
+    border: 1px solid #2e1a1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin: 0 auto 1.5rem;
+  }
+
+  .delete-eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #e05c5c;
+    background: #1a0e0e;
+    border: 1px solid #2e1a1a;
+    border-radius: 4px;
+    padding: 3px 10px;
+    margin-bottom: 1.2rem;
+  }
+
+  .delete-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 4vw, 34px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #f1efe8;
+    margin-bottom: 0.75rem;
+  }
+
+  .delete-sub {
+    font-size: 14px;
+    font-weight: 300;
+    color: #5f5e5a;
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+  }
+
+  .delete-sub span {
+    color: #b4b2a9;
+    font-style: italic;
+  }
+
+  /* ── Card ── */
+  .delete-card {
+    background: #141413;
+    border: 1px solid #2e1a1a;
+    border-radius: 16px;
+    padding: 2rem 2.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .post-preview-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #f1efe8;
+    margin-bottom: 0.4rem;
+  }
+
+  .post-preview-author {
+    font-size: 13px;
+    color: #444441;
+  }
+
+  .post-preview-author span {
+    color: #5f5e5a;
+  }
+
+  /* ── Actions ── */
+  .delete-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .btn-confirm-delete {
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #fff;
+    background: #7a1f1f;
+    border: 1px solid #5f3030;
+    border-radius: 10px;
+    padding: 0.85rem;
+    width: 100%;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    transition: background 0.2s, transform 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-confirm-delete:hover {
+    background: #9b2626;
+    transform: translateY(-1px);
+  }
+
+  .btn-cancel {
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #5f5e5a;
+    background: none;
+    border: 1px solid #1e1e1c;
+    border-radius: 10px;
+    padding: 0.85rem;
+    width: 100%;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-cancel:hover {
+    color: #f1efe8;
+    border-color: #2c2c2a;
+  }
+</style>
+
+<div class="delete-root">
+
+  <div class="delete-icon">🗑</div>
+  <span class="delete-eyebrow">Danger Zone</span>
+  <h2 class="delete-heading">Delete Post</h2>
+  <p class="delete-sub">
+    Are you sure you want to delete<br>
+    <span>"{{ post.title }}"</span>?<br>
+    This action cannot be undone.
+  </p>
+
+  <div class="delete-card">
+    <p class="post-preview-title">{{ post.title }}</p>
+    <p class="post-preview-author">By <span>{{ post.author }}</span></p>
+  </div>
+
+  <div class="delete-actions">
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn-confirm-delete">✕ Yes, Delete Permanently</button>
+    </form>
+    <a class="btn-cancel" href="{% url 'post_det' post.pk %}">← No, Keep it</a>
+  </div>
+
+</div>
+
+{% endblock content %}
